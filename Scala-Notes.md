@@ -10,6 +10,23 @@ Java has four name spaces:
  * type
  * field
  * method
+
+### Case Classes
+Case classes add some syntactic sugar to a regular class:
+* Factory method with same name as classes to create new instance of class without "new";
+* Class parameters implicitly get prefixed with val, become field values.
+* Compiler adds natural implementations for : equal, hashcode, tostring and copy.
+
+### Pattern Match
+Pattern match can be used to match
+* Constant  case "Peter" => ....
+* Type      case a:Int => ...
+* Constructor  case User(firstName, Address(city,street)) =>  Most frequently used
+* Sequence     case List(a,_*) => a // a is the first element
+* Tuple        case (a,b,c) =>
+Type eraser: generic type information is not available at the runtime.
+
+
 ### PAF
 Partially applied function is an expression that a function call without all arguments provided.
 ```
@@ -39,6 +56,16 @@ showLong(123) // code bloc
 showTime( {println("It is in a code block");123})
  showLongF( () => 123)  // You must pass in a function
 ```
+### trait
+In a trait , you can do anything you can do within a class except:
+No class parameters
+
+## Scala hierarchy
+Any (==,##, toString)
+ * AnyVal -- Any primitives plus Unit
+ * AnyRef -- Any reference classes ( eq/ne method is for Reference equality check)
+   * Null   -- sub type of every reference classes
+Nothing -- sub type of every other type
 
 
 
