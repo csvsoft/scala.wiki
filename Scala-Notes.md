@@ -60,12 +60,30 @@ showTime( {println("It is in a code block");123})
 In a trait , you can do anything you can do within a class except:
 No class parameters
 
+
+### Function literal / Anonymous Function
+```scala
+val add = (a:Int,b:Int) = a + b
+
+```
+### Partial Function
+A partial function is a function that can not provide all the answer to all the values given in; A partial function has the type of PartialFunction[A, B](isDefinedAt, andThen, orElse)
+```
+def getSecondEle[T]:List[T] =>T = {
+      case x :: y :: _ => y
+    }
+getSecondEle(List(1,2)) shouldBe(2)
+assertThrows[MatchError] { getSecondEle(List(1)) }
+```
+
 ## Scala hierarchy
 Any (==,##, toString)
  * AnyVal -- Any primitives plus Unit
  * AnyRef -- Any reference classes ( eq/ne method is for Reference equality check)
    * Null   -- sub type of every reference classes
 Nothing -- sub type of every other type
+
+
 
 
 
