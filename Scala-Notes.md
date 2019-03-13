@@ -75,6 +75,44 @@ def getSecondEle[T]:List[T] =>T = {
 getSecondEle(List(1,2)) shouldBe(2)
 assertThrows[MatchError] { getSecondEle(List(1)) }
 ```
+### Class Constructors
+* private constructor only accessible within the class auxiliary constructors and companion 
+```scala
+class AClassWithPrivateConstructor private (a:Int,b:String)
+object AClassWithPrivateConstructor{
+  def apply(a:Int,b:String) = new AClassWithPrivateConstructor(a,b) 
+}
+```
+* private class
+```scala
+trait Queue[T] {
+def head:T
+def enqueue(t:T):Queue[T]
+}
+object Queue{
+
+private class QueueImpl[T](private val leading:List[T],private val trailing:List[T]){
+override def head:T = {
+}
+}
+}
+```
+
+### Type Variance
+Liskov Substitution Principle : It is safe to say the type T is sub type of U if you can substitute a value of U with a value of T wherever a value of U is required.
+* covariance 
+* nonvariance
+* contravariance
+
+### Make a recursion tail-recursive
+1. Create a private internal function with additional accumulator parameter(s);
+2. Put the expression(akka last action) to calculate the accumulator in the tail call.
+3. The main function call the internal tail-recursive function with the seed value(s) for accumulator(s).
+
+### Type Constructor
+A class with type parameter is actually a type constructor, it can construct a family of types.
+e.g. List[T] is a type constructor, List[String] is a type
+
 
 ## Scala hierarchy
 Any (==,##, toString)
