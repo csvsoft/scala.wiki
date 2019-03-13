@@ -113,6 +113,40 @@ Liskov Substitution Principle : It is safe to say the type T is sub type of U if
 A class with type parameter is actually a type constructor, it can construct a family of types.
 e.g. List[T] is a type constructor, List[String] is a type
 
+### Setter and Getter
+```scala
+class User{
+var firstName:String
+}
+// Will be expanded to 
+class User{
+}
+
+// object-private field
+class Stock {
+    // a private[this] var is object-private, and can only be seen
+    // by the current instance
+    private[this] var price: Double = _
+   // private var price: Double = _ other Stock instance can see this field.
+    def setPrice(p: Double) { price = p }
+    // error: this method won't compile because price is now object-private
+    def isHigher(that: Stock): Boolean = this.price > that.price
+}
+```
+
+### Implicit 
+Implicit conversion is being used in three places.
+1. Conversion to an expected type;
+2. Implicit parameter;
+3. Convert receiver When call obj.doIt, but obj does not 'doit' method, where objA has the method "doit", compiler tries to insert a conversion to convert obj to objA
+
+```scala
+case class Rational(a:Int,b:Int){
+def +(that:Rational) = Rational(a + that.a,b + that.b)
+}
+implicit def convertInt2Rational(a:Int) = Rational(a,0)
+1 + Rational(1,2) // will work
+```
 
 ## Scala hierarchy
 Any (==,##, toString)
