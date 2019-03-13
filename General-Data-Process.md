@@ -6,6 +6,6 @@ It consists of three layers:
 * Batch
 * Speed 
 * Service -- the place store the data 
- * Druid for both batch and speed
- * NoSQL DB for speed Cassandra,HBase,MongoDB etc.
- * Apache Hive, Impala
+  * Druid for both batch and speed
+  * NoSQL DB for speed Cassandra,HBase,MongoDB etc.
+  * Apache Hive, Impala
