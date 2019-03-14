@@ -168,7 +168,20 @@ for {  p <- persons // generator
        if (n startsWith "To") // filter
     } yield n
 ```
+### ClassTag and TypeTag
+TypeTag resolves the type eraser problem, 
+ClassTag and Typetag is used to provide type information at runtime, ClassTag is a replacement of ClassManifest, and TypeTag is more or less the replacement manifest.
 
+ClassTag provides only the type information at the runtime
+TypeTag provides the full type information
+```scala
+import scala.reflect.runtime.universe._
+
+def meth[A : TypeTag](xs: List[A]) = typeOf[A] match {
+  case t if t =:= typeOf[String] => "list of strings"
+  case t if t <:< typeOf[Foo] => "list of foos"
+}
+```
 ## Scala hierarchy
 Any (==,##, toString)
  * AnyVal -- Any primitives plus Unit
