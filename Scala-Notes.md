@@ -135,10 +135,22 @@ class Stock {
 ```
 
 ### Implicit 
+Implicit is a technique that 
+* a value could be passed to a function call automatically
+* a type could be converted to another type automatically
+
+To achieve these two automations, some rules need to follow.
+Mark rules: Function, Method, Variable, Class can be marked as implicits
+Conversion Rules:
 Implicit conversion is being used in three places.
 1. Conversion to an expected type;
-2. Implicit parameter;
+2. Implicit parameter-- View Bound [T:TargetType]
 3. Convert receiver When call obj.doIt, but obj does not 'doit' method, where objA has the method "doit", compiler tries to insert a conversion to convert obj to objA
+
+Resolving rules:
+1. Import
+2. Companion object
+
 
 ```scala
 case class Rational(a:Int,b:Int){
@@ -146,6 +158,15 @@ def +(that:Rational) = Rational(a + that.a,b + that.b)
 }
 implicit def convertInt2Rational(a:Int) = Rational(a,0)
 1 + Rational(1,2) // will work
+```
+
+### For Expression
+```scala
+// if you replace parentheses with curly braces, semicolons become optional: 
+for {  p <- persons // generator
+       n = p.name // definition (has the same effect as 'val' definition) 
+       if (n startsWith "To") // filter
+    } yield n
 ```
 
 ## Scala hierarchy
