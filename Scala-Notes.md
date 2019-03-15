@@ -205,6 +205,18 @@ object EMail {
     }
 }
 ```
+
+### Self Type
+Self-types are a way to declare that a trait must be mixed into another trait, even though it doesn’t directly extend it
+```scala
+trait User{
+def userName:String
+}
+trait Tweet {
+this => User // Tweet
+def tweet(text:String) = println(s"$userName is tweeting:$text")
+}
+```
 ## Scala hierarchy
 Any (==,##, toString)
  * AnyVal -- Any primitives plus Unit
