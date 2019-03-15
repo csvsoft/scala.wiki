@@ -182,6 +182,29 @@ def meth[A : TypeTag](xs: List[A]) = typeOf[A] match {
   case t if t <:< typeOf[Foo] => "list of foos"
 }
 ```
+
+### Extractor 
+Extractor is an object with unapply method to extract an object.
+```scala
+class Email(user:String,domain:String)
+object EMail {
+  // the injection method (optional)
+  def apply(user: String, domain: String) = user + "@" + domain
+
+  // the extraction method (mandatory)
+  def unapply(str: String): Option[(String, String)] = {
+    // returns option type over pair of strings, since it must handle the case where
+    // received param is not an email address
+    val parts = str split "@"
+    if (parts.length == 2) Some(parts(0), parts(1)) else None
+  }
+
+ val s = "user@comain"
+    s match {
+      case EMail(user,domain)=> println(s"user:$user,domain:$domain")
+    }
+}
+```
 ## Scala hierarchy
 Any (==,##, toString)
  * AnyVal -- Any primitives plus Unit
