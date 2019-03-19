@@ -148,8 +148,27 @@ Implicit conversion is being used in three places.
 3. Convert receiver When call obj.doIt, but obj does not 'doit' method, where objA has the method "doit", compiler tries to insert a conversion to convert obj to objA
 
 Resolving rules:
-1. Import
-2. Companion object
+1. Enclosing scope
+2. inherited
+3. Imported
+4. Companion object
+
+* Implicitly
+implicit and implicitly are related, but quite distinct. The implicit keyword is part of the language. implicitly is defined in plain Scala code in the standard library
+
+Implicitly is avaliable in Scala 2.8 and is defined in Predef as:
+```scala
+def implicitly[T](implicit e: T): T = e
+```
+```scala
+implicit val a = "aString"
+    val b = implicitly[String]
+    b shouldBe(a)
+```
+It is commonly used to check if an implicit value of type T is available and return it if such is the case.
+```
+
+```
 
 
 ```scala
