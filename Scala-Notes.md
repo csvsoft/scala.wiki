@@ -11,6 +11,31 @@ Java has four name spaces:
  * field
  * method
 
+### Closure
+A closure is a function together with a referencing environment for the non-local variables of that function. A closure allows a function to access variables outside its immediate lexical scope.
+```scala
+
+class Foo {
+      // a method that takes a function and a string, and passes the string into
+      // the function, and then executes the function
+      def exec(f:(String) => Unit, name: String) {
+        f(name)
+      }
+    }
+    var hello = "Hello"
+    def sayHello(name: String) { println(s"$hello, $name") }
+
+    // execute sayHello from the exec method foo
+    val foo = new Foo
+    foo.exec(sayHello, "Al")
+     // will print "Hello, Al"
+
+    // change the local variable 'hello', then execute sayHello from
+    
+    hello = "Hola"
+    foo.exec(sayHello, "Lorenzo")
+    // print "Hola, Lorenzo",  when the referenced variable is changed, the closure will pick it.
+```
 ### Case Classes
 Case classes add some syntactic sugar to a regular class:
 * Factory method with same name as classes to create new instance of class without "new";
